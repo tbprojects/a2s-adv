@@ -9,6 +9,7 @@
     "start-server": "node ./tasks/http-server.mjs",
     "test": "ng test",
     "dev-api": "tsx projects/dev-api/server.ts",
+    "shared-lib": "ng build shared-lib --watch",
     "format:check": "prettier --check .",
     "format": "prettier --write ."
   },

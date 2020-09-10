@@ -28,6 +28,11 @@
               {
                 "glob": "**/*",
                 "input": "projects/space-app/public"
+              },
+              {
+                "input": "dist/shared-lib/assets",
+                "glob": "*",
+                "output": "assets"
               }
             ],
             "stylePreprocessorOptions": {
@@ -93,6 +98,36 @@
           "options": {
             "tsConfig": "projects/space-app/tsconfig.spec.json",
             "buildTarget": "space-app:build:development"
+          }
+        }
+      }
+    },
+    "shared-lib": {
+      "projectType": "library",
+      "root": "projects/shared-lib",
+      "sourceRoot": "projects/shared-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/shared-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/shared-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/shared-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/shared-lib/tsconfig.spec.json",
+            "buildTarget": "shared-lib:build:development"
           }
         }
       }

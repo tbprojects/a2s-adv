@@ -14,7 +14,8 @@
     "module": "preserve",
     "paths": {
       "dev-api/*": ["./projects/dev-api/*"],
-      "space-api/*": ["./projects/space-api/*"]
+      "space-api/*": ["./projects/space-api/*"],
+      "shared-lib": ["./dist/shared-lib"]
     }
   },
   "angularCompilerOptions": {
@@ -30,6 +31,12 @@
     },
     {
       "path": "./projects/space-app/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/shared-lib/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/shared-lib/tsconfig.spec.json"
     },
     {
       "path": "./projects/space-api/tsconfig.spec.json"
