@@ -1,0 +1,20 @@
+:root {
+  --space-ink: #172c43;
+  --space-muted: #61748a;
+  --space-accent: #1769c2;
+  --space-border: #dce5ef;
+  --space-surface: #fff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html body {
+  margin: 0;
+  background: #f3f6fa;
+  color: var(--space-ink);
+  line-height: 1.6;
+}

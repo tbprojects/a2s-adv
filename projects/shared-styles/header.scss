@@ -1,0 +1,43 @@
+body .header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: #11283f;
+}
+
+body .header a {
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: #dce8f5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body .header a:hover,
+body .header a.active {
+  background: #274760;
+  color: #fff;
+  text-decoration: none;
+}
+
+body .header button {
+  margin: 0;
+  border-color: #476079;
+  background: transparent;
+  color: #dce8f5;
+}
+
+@media (max-width: 700px) {
+  body .header {
+    padding: 10px;
+    gap: 4px;
+  }
+
+  body .header a {
+    padding: 8px;
+    font-size: 12px;
+  }
+}

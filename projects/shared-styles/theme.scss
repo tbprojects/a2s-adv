@@ -1,0 +1,6 @@
+// Shared visual foundation; imported once through the existing tables entry point.
+@use 'base';
+@use 'typography';
+@use 'images';
+@use 'header';
+@use 'layout';

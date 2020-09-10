@@ -1,0 +1,56 @@
+@use 'theme';
+
+table {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--space-border);
+  border-radius: 8px;
+  background: var(--space-surface);
+  font-size: 13px;
+}
+
+th {
+  padding: 12px;
+  border-bottom: 1px solid var(--space-border);
+  background: #edf3f9;
+  color: #51667e;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #edf1f6;
+  vertical-align: middle;
+}
+
+tbody:hover {
+  background: #f7faff;
+}
+
+table a {
+  display: inline-block;
+  margin: 2px 4px;
+}
+
+.launches-viewport tbody {
+  height: 168px;
+}
+
+.launches-viewport table {
+  table-layout: fixed;
+  min-width: 1000px;
+  margin: 0;
+}
+
+.launches-viewport .read {
+  display: block;
+  max-height: 24px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 20px;
+}
