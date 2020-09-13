@@ -1,0 +1,12 @@
+<select (change)="onPlanetChange($any($event.target).value)">
+  <option value="" [selected]="!selectedPlanet()">Wybierz planetę</option>
+  @for (planet of planetOptions(); track planet) {
+    <option [value]="planet" [selected]="selectedPlanet() === planet">{{planet}}</option>
+  }
+</select>
+<select (change)="onMoonChange($any($event.target).value)" [class.ng-invalid]="invalid()">
+  <option value="" [selected]="!value()">Wybierz księżyc</option>
+  @for (moon of moonOptions(); track moon.id) {
+    <option [value]="moon.id" [selected]="moon.id === value()">{{moon.name}}</option>
+  }
+</select>

@@ -1,6 +1,8 @@
 import { signal } from '@angular/core';
 import { form } from '@angular/forms/signals';
 import { LabDetails } from 'space-api/types';
+import { MoonsService } from 'space-api/services';
+import { of } from 'rxjs';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LabDetailsFormComponent } from './lab-details-form.component';
@@ -11,6 +13,12 @@ describe('LabDetailsFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: MoonsService,
+          useValue: { getMoons: () => of([]), getMoonName: () => of('Test moon') },
+        },
+      ],
       imports: [LabDetailsFormComponent],
     }).compileComponents();
   });
