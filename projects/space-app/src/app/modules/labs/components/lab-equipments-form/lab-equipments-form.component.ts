@@ -3,7 +3,6 @@ import { Equipment } from 'space-api/types';
 import { EquipmentFormComponent } from '../equipment-form/equipment-form.component';
 import { FieldTree } from '@angular/forms/signals';
 
-
 @Component({
   selector: 'app-lab-equipments-form',
   templateUrl: './lab-equipments-form.component.html',
