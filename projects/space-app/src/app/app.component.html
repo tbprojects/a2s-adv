@@ -1,9 +1,14 @@
 <div class="header">
-  <a routerLink="/start" routerLinkActive="active" *appIfFeatureEnabled="'start'">Space App</a>
-  <a routerLink="/launches" routerLinkActive="active" *appIfFeatureEnabled="'launches'">Loty kosmiczne</a>
-  <a routerLink="/labs" routerLinkActive="active" *appIfFeatureEnabled="'labs'">Laboratoria</a>
-  <a routerLink="/moons" routerLinkActive="active" *appIfFeatureEnabled="'moons'">Księżyce</a>
-  <a routerLink="/martian-calendar" routerLinkActive="active" *appIfFeatureEnabled="'martianCalendar'">Czas marsjański</a>
+  @if (navigationVisible()) {
+    <button (click)="hideNavigation()">Ukryj</button>
+    <a routerLink="/start" routerLinkActive="active" *appIfFeatureEnabled="'start'">Space App</a>
+    <a routerLink="/launches" routerLinkActive="active" *appIfFeatureEnabled="'launches'">Loty kosmiczne</a>
+    <a routerLink="/labs" routerLinkActive="active" *appIfFeatureEnabled="'labs'">Laboratoria</a>
+    <a routerLink="/moons" routerLinkActive="active" *appIfFeatureEnabled="'moons'">Księżyce</a>
+    <a routerLink="/martian-calendar" routerLinkActive="active" *appIfFeatureEnabled="'martianCalendar'">Czas marsjański</a>
+  } @else {
+    <button (click)="showNavigation()">Pokaż</button>
+  }
 </div>
 <div class="container">
   <router-outlet></router-outlet>

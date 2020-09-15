@@ -14,6 +14,9 @@ import { provideAppImageLoader } from './app-image-loader';
 import { AppConfigService } from 'space-api/services';
 import { busyInterceptor } from './services/busy.interceptor';
 import { provideServiceWorker } from '@angular/service-worker';
+import { provideStore } from '@ngrx/store';
+import * as fromApp from './reducers/app.reducer';
+import { provideStoreDevtools } from '@ngrx/store-devtools';
 
 function appConfigInitializer() {
   return inject(AppConfigService).getAppConfig();
@@ -28,8 +31,10 @@ export const appConfig: ApplicationConfig = {
     provideAppImageLoader(),
     provideAppInitializer(appConfigInitializer),
     provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode(),
-      registrationStrategy: 'registerWhenStable:30000'
+        enabled: !isDevMode(),
+        registrationStrategy: 'registerWhenStable:30000'
     }),
+    provideStore({[fromApp.appFeatureKey]: fromApp.reducer}),
+    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
   ]
 };

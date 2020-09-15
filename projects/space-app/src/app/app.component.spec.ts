@@ -1,5 +1,7 @@
 import { provideRouter } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
+import { provideStore } from '@ngrx/store';
+import { reducer } from './reducers/app.reducer';
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 
@@ -9,6 +11,7 @@ describe('App', () => {
       providers: [
         provideRouter([]),
         provideServiceWorker('ngsw-worker.js', { enabled: false }),
+        provideStore({ app: reducer }),
       ],
       imports: [AppComponent],
     }).compileComponents();
