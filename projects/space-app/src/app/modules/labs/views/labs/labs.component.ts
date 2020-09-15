@@ -1,34 +1,26 @@
-import { Component, inject } from '@angular/core';
-import { LabsService } from 'space-api/services';
+import { Component, inject, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
 import { Lab } from 'space-api/types';
 import { RouterLink } from '@angular/router';
 import { LabsListComponent } from '../../components/labs-list/labs-list.component';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { ResourceWrapperComponent } from '../../../../components/resource-wrapper/resource-wrapper.component';
+import { LabActions } from '../../actions/lab.actions';
+import { labFeature } from '../../reducers/lab.reducer';
 
 @Component({
   selector: 'app-labs',
   templateUrl: './labs.component.html',
   styleUrls: ['./labs.component.css'],
-  imports: [RouterLink, LabsListComponent, ResourceWrapperComponent]
+  imports: [RouterLink, LabsListComponent],
 })
-export class LabsComponent {
-  private labService = inject(LabsService);
+export class LabsComponent implements OnInit {
+  private store = inject(Store);
+  labs = this.store.selectSignal(labFeature.selectAll);
 
-  labs = rxResource({
-    stream: () => this.labService.getLabs(),
-    defaultValue: []
-  });
+  ngOnInit(): void {
+    this.store.dispatch(LabActions.loadLabs());
+  }
 
   removeLab(lab: Lab): void {
-    if (!confirm('Czy na pewno?')) {
-      return;
-    }
-
-    this.labService.removeLab(lab.id!)
-      .subscribe({
-        next: () => this.labs.reload(),
-        error: () => alert('Usuwanie nie powiodło się!')
-      });
+    this.store.dispatch(LabActions.removeLab({ id: lab.id! }));
   }
 }
