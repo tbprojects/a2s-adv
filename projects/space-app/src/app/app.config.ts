@@ -17,6 +17,7 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { provideStore } from '@ngrx/store';
 import * as fromApp from './reducers/app.reducer';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { provideEffects } from '@ngrx/effects';
 
 function appConfigInitializer() {
   return inject(AppConfigService).getAppConfig();
@@ -34,7 +35,8 @@ export const appConfig: ApplicationConfig = {
         enabled: !isDevMode(),
         registrationStrategy: 'registerWhenStable:30000'
     }),
-    provideStore({[fromApp.appFeatureKey]: fromApp.reducer}),
+    provideStore({ [fromApp.appFeatureKey]: fromApp.reducer }),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
+    provideEffects(),
   ]
 };

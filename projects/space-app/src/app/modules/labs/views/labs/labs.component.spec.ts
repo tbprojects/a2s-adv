@@ -1,6 +1,6 @@
-import { LabsService } from 'space-api/services';
-import { of } from 'rxjs';
 import { provideRouter } from '@angular/router';
+import { provideStore } from '@ngrx/store';
+import { labFeature } from '../../reducers/lab.reducer';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LabsComponent } from './labs.component';
@@ -11,7 +11,7 @@ describe('LabsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [provideRouter([]), { provide: LabsService, useValue: { getLabs: () => of([]) } }],
+      providers: [provideRouter([]), provideStore({ [labFeature.name]: labFeature.reducer })],
       imports: [LabsComponent],
     }).compileComponents();
   });
