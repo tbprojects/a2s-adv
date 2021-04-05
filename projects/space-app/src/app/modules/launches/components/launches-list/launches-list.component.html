@@ -1,3 +1,4 @@
+<cdk-virtual-scroll-viewport itemSize="168" class="launches-viewport">
 <table>
   <thead>
   <tr>
@@ -11,11 +12,11 @@
     <th>Linki</th>
   </tr>
   </thead>
-  @for (launch of launches(); track launch.id) {
-    <tbody appLaunchesListItem [launch]="launch">
-      <app-launch-details [details]="launch.details" (detailsUpdate)="updateDetails(launch, $event)"></app-launch-details>
-    </tbody>
-  } @empty {
+  <tbody *cdkVirtualFor="let launch of launches()" appLaunchesListItem [launch]="launch">
+    <app-launch-details [details]="launch.details" (detailsUpdate)="updateDetails(launch, $event)"></app-launch-details>
+  </tbody>
+  @if (launches().length === 0) {
     <tr><td colspan="8">Nie znaleziono lotów</td></tr>
   }
 </table>
+</cdk-virtual-scroll-viewport>

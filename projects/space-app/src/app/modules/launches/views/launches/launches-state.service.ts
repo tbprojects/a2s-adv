@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { debounced, inject, Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LaunchesService } from 'space-api/services';
 import { LaunchDetailsUpdate, LaunchesQueryParams } from 'space-api/types';
@@ -18,16 +18,15 @@ export class LaunchesStateService {
   };
 
   queryParams = toSignal(
-    this.route.queryParams.pipe(
-      map((params) => ({ ...this.defaultQueryParams, ...params }))
-    ),
-    { requireSync: true }
+    this.route.queryParams.pipe(map((params) => ({ ...this.defaultQueryParams, ...params }))),
+    { requireSync: true },
   );
 
+  debouncedQueryParams = debounced(this.queryParams, 1_000);
+
   launches = rxResource({
-    params: () => ({ queryParams: this.queryParams() }),
-    stream: ({ params }) =>
-      this.launchesService.getLaunches(params.queryParams),
+    params: () => ({ queryParams: this.debouncedQueryParams.value() }),
+    stream: ({ params }) => this.launchesService.getLaunches(params.queryParams),
     defaultValue: [],
   });
 
