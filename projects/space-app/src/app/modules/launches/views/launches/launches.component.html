@@ -1,5 +1,7 @@
 <h2>Starty SpaceX</h2>
 
-@if (launches | async; as launches) {
-  <app-launches-list [launches]="launches" (launchDetailsUpdate)="updateLaunchDetails($event)"/>
-}
+<app-launches-filters [params]="queryParams()" (paramsChange)="searchLaunches($event)"/>
+
+<app-resource-wrapper [resource]="launches">
+  <app-launches-list [launches]="launches.value()" (launchDetailsUpdate)="updateLaunchDetails($event)"/>
+</app-resource-wrapper>

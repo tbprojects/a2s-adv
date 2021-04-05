@@ -1,25 +1,28 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { LaunchesService } from 'space-api/services';
-import { AsyncPipe } from '@angular/common';
-import { LaunchDetailsUpdate } from 'space-api/types';
+import { ResourceWrapperComponent } from '../../../../components/resource-wrapper/resource-wrapper.component';
+import { LaunchDetailsUpdate, LaunchesQueryParams } from 'space-api/types';
+import { LaunchesStateService } from './launches-state.service';
 import { LaunchesListComponent } from '../../components/launches-list/launches-list.component';
+import { LaunchesFiltersComponent } from '../../components/launches-filters/launches-filters.component';
 
 @Component({
   selector: 'app-launches',
   templateUrl: './launches.component.html',
   styleUrls: ['./launches.component.scss'],
-  imports: [AsyncPipe, LaunchesListComponent],
+  imports: [ResourceWrapperComponent, LaunchesListComponent, LaunchesFiltersComponent],
+  providers: [LaunchesStateService],
 })
 export class LaunchesComponent {
-  private launchesService = inject(LaunchesService);
+  private launchesState = inject(LaunchesStateService)
+  queryParams = this.launchesState.queryParams;
+  launches = this.launchesState.launches;
   private chRef = inject(ChangeDetectorRef);
 
-  launches = this.launchesService.getLaunches()
+  searchLaunches(params: LaunchesQueryParams): void {
+    this.launchesState.searchLaunches(params);
+  }
 
   updateLaunchDetails(detailsUpdate: LaunchDetailsUpdate): void {
-    this.launchesService.updateDetails(detailsUpdate).subscribe(() => {
-      this.launches = this.launchesService.getLaunches();
-      this.chRef.markForCheck()
-    });
+    this.launchesState.updateLaunchDetails(detailsUpdate);
   }
 }
