@@ -1,10 +1,15 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { NG_STATUS_CLASSES } from '@angular/forms/signals/compat';
 import { provideSignalFormsConfig } from '@angular/forms/signals';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { routes } from './app.routes';
 import { provideAppImageLoader } from './app-image-loader';
+import { AppConfigService } from 'space-api/services';
+
+function appConfigInitializer() {
+  return inject(AppConfigService).getAppConfig();
+}
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -13,5 +18,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withFetch()),
     provideAppImageLoader(),
+    provideAppInitializer(appConfigInitializer),
   ]
 };
