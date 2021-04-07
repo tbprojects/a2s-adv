@@ -10,4 +10,12 @@
   <small>{{appVersion}}</small>
 </div>
 
+<router-outlet name="browser"></router-outlet>
+
+@if (busy()) {
+  <div class="loading">
+    Trwa przetwarzanie danych...
+  </div>
+}
+
 <a2s-comm></a2s-comm>

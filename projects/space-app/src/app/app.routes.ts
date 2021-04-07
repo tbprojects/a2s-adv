@@ -35,5 +35,10 @@ export const routes: Routes = [
     path: '**',
     redirectTo: 'start',
     pathMatch: 'full'
+  },
+  {
+    path: 'url/:url',
+    outlet: 'browser',
+    loadComponent: () => import('./views/browser/browser.component')
   }
 ];
