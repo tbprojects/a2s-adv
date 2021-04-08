@@ -5,6 +5,7 @@ import { A2sCommComponent } from 'a2s-comm';
 import { APP_CONFIG } from './app-config-token';
 import { IfFeatureEnabledDirective } from './modules/shared/if-feature-enabled/if-feature-enabled.directive';
 import { isBusy } from './services/busy.interceptor';
+import { UpdateService } from './services/update.service';
 
 @Component({
   selector: 'app-root',
@@ -15,5 +16,16 @@ import { isBusy } from './services/busy.interceptor';
 export class AppComponent {
   title = 'space-app';
   appVersion = inject(APP_CONFIG).version;
+  update = inject(UpdateService)
   busy = toSignal(isBusy);
+  updateAvailable = toSignal(this.update.updateAvailable);
+  unrecoverableError = toSignal(this.update.unrecoverableError);
+
+  activateUpdate(): void {
+    this.update.activateUpdate();
+  }
+
+  reloadApp(): void {
+    this.update.reloadApp();
+  }
 }

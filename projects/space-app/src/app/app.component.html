@@ -18,4 +18,18 @@
   </div>
 }
 
+@if (updateAvailable()) {
+  <div class="update">
+    Dostępna aktualizacja aplikacji
+    <button (click)="activateUpdate()">Aktywuj</button>
+  </div>
+}
+
+@if (unrecoverableError()) {
+  <div class="error">
+    Wystąpił błąd krytyczny
+    <button (click)="reloadApp()">Odśwież stronę</button>
+  </div>
+}
+
 <a2s-comm></a2s-comm>
