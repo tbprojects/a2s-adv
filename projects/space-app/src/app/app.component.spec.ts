@@ -1,4 +1,5 @@
 import { provideRouter } from '@angular/router';
+import { provideServiceWorker } from '@angular/service-worker';
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 
@@ -7,6 +8,7 @@ describe('App', () => {
     await TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
+        provideServiceWorker('ngsw-worker.js', { enabled: false }),
       ],
       imports: [AppComponent],
     }).compileComponents();
