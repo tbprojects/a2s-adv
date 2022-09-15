@@ -6,6 +6,7 @@ import { APP_CONFIG } from './app-config-token';
 import { IfFeatureEnabledDirective } from './modules/shared/if-feature-enabled/if-feature-enabled.directive';
 import { isBusy } from './services/busy.interceptor';
 import { UpdateService } from './services/update.service';
+import { PushService } from './services/push.service';
 
 @Component({
   selector: 'app-root',
@@ -17,9 +18,11 @@ export class AppComponent {
   title = 'space-app';
   appVersion = inject(APP_CONFIG).version;
   update = inject(UpdateService)
+  push = inject(PushService)
   busy = toSignal(isBusy);
   updateAvailable = toSignal(this.update.updateAvailable);
   unrecoverableError = toSignal(this.update.unrecoverableError);
+  isSubscribed = toSignal(this.push.isSubscribed);
 
   activateUpdate(): void {
     this.update.activateUpdate();
@@ -27,5 +30,15 @@ export class AppComponent {
 
   reloadApp(): void {
     this.update.reloadApp();
+  }
+
+  requestSubscription() {
+    this.push.requestSubscription()
+      .subscribe(() => alert('Subscribed!'));
+  }
+
+  revokeSubscription() {
+    this.push.revokeSubscription()
+      .subscribe(() => alert('Unsubscribed!'));
   }
 }

@@ -8,6 +8,12 @@
 <div class="container">
   <router-outlet></router-outlet>
   <small>{{appVersion}}</small>
+  |
+  @if (isSubscribed()) {
+    <button (click)="revokeSubscription()">Wyłącz powiadomienia</button>
+  } @else {
+    <button (click)="requestSubscription()">Włącz powiadomienia</button>
+  }
 </div>
 
 <router-outlet name="browser"></router-outlet>
