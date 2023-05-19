@@ -7,5 +7,17 @@
   <div  class="description-wrapper">
     Zapraszamy Cię do aktywnego przeglądania zasobów naszej organizacji. Znajdziesz w niej kompletną listę lotów
     SpaceX, a także będziesz mógł skatalogować nasze jednostki badawcze rozsiane w różnych zakątkach Układu Słonecznego.
+
+    <div>
+      @defer (on interaction) {
+        <app-nasa-viewer/>
+      } @loading (minimum 1s) {
+        Trwa ładowanie NASA Viewer...
+      } @error {
+        Nie udało się załadować NASA Viewera
+      } @placeholder {
+        <button>Uruchom NASA Viewer</button>
+      }
+    </div>
   </div>
 </section>

@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, linkedSignal, signal } from '@angular/core';
 
 type ImageType = 'planets' | 'telescopes';
 
@@ -14,9 +14,17 @@ export class NasaViewerComponent {
     telescopes: ['Hubble', 'Kepler', 'NuSTAR', 'Spitzer', 'TESS', 'Webb']
   }
 
-  availableImages = computed(() => Object.values(this.images).flat());
+  availableTypes = signal(Object.keys(this.images) as ImageType[]);
 
-  selectedImage = signal<string>(this.availableImages()[0]);
+  availableImages = computed(() => this.images[this.selectedType()]);
+
+  selectedType = linkedSignal(() => this.availableTypes()[0]);
+
+  selectedImage = linkedSignal(() => this.availableImages()[0]);
+
+  selectType(type: ImageType) {
+    this.selectedType.set(type);
+  }
 
   selectImage(image: string) {
     this.selectedImage.set(image);

@@ -10,3 +10,11 @@
 <p>
   Aktualna data i czas na marsie to: <strong>{{currentDate}}</strong>
 </p>
+
+<p>
+  Ziemska data
+  <input type="number" [formField]="dateForm.year">
+  <input type="number" [formField]="dateForm.month">
+  <input type="number" [formField]="dateForm.date">
+  to na Marsie: <strong>{{marsDate()}}</strong>
+</p>
