@@ -100,6 +100,40 @@
             "tsConfig": "projects/space-app/tsconfig.spec.json",
             "buildTarget": "space-app:build:development"
           }
+        },
+        "cypress-run": {
+          "builder": "@cypress/schematic:cypress",
+          "options": {
+            "devServerTarget": "space-app:serve",
+            "configFile": "projects/space-app/cypress.config.js"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "space-app:serve:production"
+            }
+          }
+        },
+        "cypress-open": {
+          "builder": "@cypress/schematic:cypress",
+          "options": {
+            "watch": true,
+            "headless": false,
+            "configFile": "projects/space-app/cypress.config.js"
+          }
+        },
+        "e2e": {
+          "builder": "@cypress/schematic:cypress",
+          "options": {
+            "devServerTarget": "space-app:serve",
+            "watch": true,
+            "headless": false,
+            "project": "projects/space-app"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "space-app:serve:production"
+            }
+          }
         }
       }
     },
