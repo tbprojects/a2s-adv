@@ -3,3 +3,14 @@ img {
   height: auto;
 }
 
+img.animated {
+  transition: all 200ms;
+}
+
+img.animated:hover {
+  transform: scale(1.2);
+}
+
+img.clickable {
+  cursor: pointer;
+}

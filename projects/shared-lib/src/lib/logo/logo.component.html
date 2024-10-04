@@ -1,1 +1,8 @@
-<img src="../../../assets/logo.png" alt="SpaceX logo">
+<img
+  [class.animated]="animated"
+  [class.clickable]="clicked.observed"
+  [style.filter]="'grayscale(' + grayscale + '%)'"
+  (click)="clicked.emit($event)"
+  src="../../../assets/logo.png"
+  alt="SpaceX logo"
+>
