@@ -194,6 +194,26 @@
             "tsConfig": "projects/shared-lib/tsconfig.spec.json",
             "buildTarget": "shared-lib:build:development"
           }
+        },
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
+          "options": {
+            "configDir": "projects/shared-lib/.storybook",
+            "browserTarget": "shared-lib:build",
+            "compodoc": true,
+            "compodocArgs": ["-e", "json", "-d", "projects/shared-lib"],
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "configDir": "projects/shared-lib/.storybook",
+            "browserTarget": "shared-lib:build",
+            "compodoc": true,
+            "compodocArgs": ["-e", "json", "-d", "projects/shared-lib"],
+            "outputDir": "dist/storybook/shared-lib"
+          }
         }
       }
     },
