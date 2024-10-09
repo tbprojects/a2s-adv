@@ -1,0 +1,13 @@
+{
+  "name": "tinyApp",
+  "exposes": [
+    {
+      "key": "./App",
+      "outFileName": "app.js",
+      "dev": {
+        "entryPoint": "/Users/tomasz/Projects/a2s-adv/projects/tiny-app/app.js"
+      }
+    }
+  ],
+  "shared": []
+}

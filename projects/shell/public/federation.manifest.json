@@ -1,0 +1,4 @@
+{
+	"spaceApp": "http://localhost:4500/remoteEntry.json",
+  "tinyApp": "http://localhost:4560/remoteEntry.json"
+}

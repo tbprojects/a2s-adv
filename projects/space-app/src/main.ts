@@ -1,8 +1,5 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { enableDebugTools } from '@angular/platform-browser';
-import { AppComponent } from './app/app.component';
-import { appConfig } from './app/app.config';
+import { initFederation } from '@angular-architects/native-federation';
 
-bootstrapApplication(AppComponent, appConfig)
-  .then(app => enableDebugTools(app.components[0]))
-  .catch(err => console.error(err));
+initFederation({}, { hostRemoteEntry: { url: './remoteEntry.json' } })
+  .then((_) => import('./bootstrap'))
+  .catch((err) => console.error(err));
