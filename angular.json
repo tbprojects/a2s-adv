@@ -15,13 +15,89 @@
       "prefix": "app",
       "architect": {
         "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "tsConfig": "projects/space-app/tsconfig.federation.json",
+            "cacheExternalArtifacts": true
+          },
+          "configurations": {
+            "production": {
+              "target": "space-app:esbuild:production"
+            },
+            "development": {
+              "target": "space-app:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "space-app:serve-original:development",
+            "rebuildDelay": 500,
+            "dev": true,
+            "port": 0,
+            "tsConfig": "projects/space-app/tsconfig.federation.json",
+            "cacheExternalArtifacts": true,
+            "devServer": true
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "space-app:build"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/space-app/tsconfig.spec.json",
+            "buildTarget": "space-app:esbuild:development"
+          }
+        },
+        "cypress-run": {
+          "builder": "@cypress/schematic:cypress",
+          "options": {
+            "devServerTarget": "space-app:serve",
+            "configFile": "projects/space-app/cypress.config.js"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "space-app:serve:production"
+            }
+          }
+        },
+        "cypress-open": {
+          "builder": "@cypress/schematic:cypress",
+          "options": {
+            "watch": true,
+            "headless": false,
+            "configFile": "projects/space-app/cypress.config.js"
+          }
+        },
+        "e2e": {
+          "builder": "@cypress/schematic:cypress",
+          "options": {
+            "devServerTarget": "space-app:serve",
+            "watch": true,
+            "headless": false,
+            "project": "projects/space-app"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "space-app:serve:production"
+            }
+          }
+        },
+        "esbuild": {
           "builder": "@angular/build:application",
           "options": {
             "allowedCommonJsDependencies": ["darian-system", "html2canvas"],
             "outputPath": "dist/space-app",
             "index": "projects/space-app/src/index.html",
             "browser": "projects/space-app/src/main.ts",
-            "polyfills": [],
+            "polyfills": ["es-module-shims"],
             "tsConfig": "projects/space-app/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -72,67 +148,21 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve": {
+        "serve-original": {
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "space-app:build:production"
+              "buildTarget": "space-app:esbuild:production"
             },
             "development": {
               "port": 4500,
-              "buildTarget": "space-app:build:development"
+              "buildTarget": "space-app:esbuild:development"
             }
           },
+          "defaultConfiguration": "development",
           "options": {
-            "proxyConfig": "projects/space-app/src/proxy.conf.json"
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular/build:extract-i18n",
-          "options": {
-            "buildTarget": "space-app:build"
-          }
-        },
-        "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "tsConfig": "projects/space-app/tsconfig.spec.json",
-            "buildTarget": "space-app:build:development"
-          }
-        },
-        "cypress-run": {
-          "builder": "@cypress/schematic:cypress",
-          "options": {
-            "devServerTarget": "space-app:serve",
-            "configFile": "projects/space-app/cypress.config.js"
-          },
-          "configurations": {
-            "production": {
-              "devServerTarget": "space-app:serve:production"
-            }
-          }
-        },
-        "cypress-open": {
-          "builder": "@cypress/schematic:cypress",
-          "options": {
-            "watch": true,
-            "headless": false,
-            "configFile": "projects/space-app/cypress.config.js"
-          }
-        },
-        "e2e": {
-          "builder": "@cypress/schematic:cypress",
-          "options": {
-            "devServerTarget": "space-app:serve",
-            "watch": true,
-            "headless": false,
-            "project": "projects/space-app"
-          },
-          "configurations": {
-            "production": {
-              "devServerTarget": "space-app:serve:production"
-            }
+            "proxyConfig": "projects/space-app/src/proxy.conf.json",
+            "port": 4500
           }
         }
       }
@@ -167,6 +197,116 @@
         }
       }
     },
+    "shell": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/shell",
+      "sourceRoot": "projects/shell/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "tsConfig": "projects/shell/tsconfig.federation.json",
+            "cacheExternalArtifacts": true
+          },
+          "configurations": {
+            "production": {
+              "target": "shell:esbuild:production"
+            },
+            "development": {
+              "target": "shell:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "shell:serve-original:development",
+            "rebuildDelay": 500,
+            "dev": true,
+            "port": 0,
+            "tsConfig": "projects/shell/tsconfig.federation.json",
+            "cacheExternalArtifacts": true,
+            "devServer": true
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/shell/tsconfig.spec.json",
+            "buildTarget": "shell:esbuild:development"
+          }
+        },
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/shell",
+            "index": "projects/shell/src/index.html",
+            "browser": "projects/shell/src/main.ts",
+            "polyfills": ["es-module-shims"],
+            "tsConfig": "projects/shell/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/shell/public"
+              }
+            ],
+            "styles": ["projects/shell/src/styles.scss"],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "shell:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "shell:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "projects/space-app/src/proxy.conf.json",
+            "port": 4200
+          }
+        }
+      }
+    },
     "space-api": {
       "projectType": "library",
       "root": "projects/space-api",
@@ -177,7 +317,7 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/space-api/tsconfig.spec.json",
-            "buildTarget": "space-app:build:development"
+            "buildTarget": "space-app:esbuild:development"
           }
         }
       }

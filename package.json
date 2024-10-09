@@ -7,6 +7,7 @@
     "build": "ng build space-app",
     "build-prod-watch": "ng build space-app --configuration production --watch",
     "start-server": "node ./tasks/http-server.mjs",
+    "start-tiny-app": "node projects/tiny-app/server.mjs",
     "test": "ng test",
     "dev-api": "tsx projects/dev-api/server.ts",
     "shared-lib": "ng build shared-lib --watch",
